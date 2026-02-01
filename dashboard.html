@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+ body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; }
+    header { background: #0d6efd; color: white; padding: 15px; text-align: center; }
+   
+    section { padding: 20px; }
+    .card { background: white; padding: 20px; max-width: 500px; margin: 20px auto; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    input, select, button {
+      width: 100%; padding: 10px; margin-top: 10px; border-radius: 5px; border: 1px solid #ccc;
+    }
+    button { background: #0d6efd; color: white; border: none; cursor: pointer; }
+    button:hover { background: #084298; }
+    footer { text-align: center; padding: 10px; background: #ddd; }
+    input {
+        width: 90%!important;
+    }
+    select , button{
+        width: 95%!important;
+    }
+    </style>
+</head>
+<body>
+    <section class="card">
+    
+    <h2>Book Appointment</h2>
+    <input type="text" placeholder="Patient Name" id="patientName">
+    <select id="drName">
+
+        <option>Select Doctor</option>
+        <option>Dr. Ahmed</option>
+        <option>Dr. Sara</option>
+    </select>
+    
+    <input type="date" id="date">
+    <input type="time" id="time">
+    <a href="dashboard2.html">
+
+        <button onclick="bookAppointment()">Book Appointment</button>
+    </a>
+</section>
+
+
+
+
+<footer>
+  <p>Patient Booking System © 2026</p>
+</footer>
+<script>
+    function bookAppointment() {
+    alert('Appointment Booked Successfully!');
+  }
+</script>
+</body>
+</html>

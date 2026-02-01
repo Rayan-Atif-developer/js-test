@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Patient Booking System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; }
+    header { background: #0d6efd; color: white; padding: 15px; text-align: center; }
+   
+    section { padding: 20px; }
+    .card { background: white; padding: 20px; max-width: 500px; margin: 20px auto; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    input, select, button {
+      width: 100%; padding: 10px; margin-top: 10px; border-radius: 5px; border: 1px solid #ccc;
+    }
+    button { background: #0d6efd; color: white; border: none; cursor: pointer; }
+    button:hover { background: #084298; }
+    footer { text-align: center; padding: 10px; background: #ddd; }
+    input {
+        width: 90%!important;
+    }
+    select , button{
+        width: 90%!important;
+    }
+  </style>
+</head>
+<body><header>
+  <h1>Patient Booking System</h1>
+
+</header>
+<section id="home" class="card">
+  <h2>Welcome</h2>
+  <p>This website helps patients book appointments with doctors easily.</p>
+</section>
+
+<section id="signup" class="card">
+
+  <h2>Sign Up</h2>
+  <input type="email" placeholder="Email" id="email">
+  <input type="password" placeholder="Password" id="password">
+  <a href="dashboard.html">
+
+    <button onclick="signUp()" id="signBtn">Sign Up</button>
+  </a>
+  <a href="index.html">
+
+    <button onclick="signOut()" class="btn btn-danger">Sign Out</button>
+  </a>
+</section>
+
+
+ 
+
+  
+<footer>
+  <p>Patient Booking System © 2026</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const supabaseUrl = 'https://vcwfxggzyolrkofebnhg.supabase.co'
+const supabaseKey = 'sb_publishable_YGEEmmlH5iJikuOUCMzD9g_O8SJM0Qi'
+const client = supabase.createClient(supabaseUrl, supabaseKey)
+
+console.log(client);
+  
+
+let email = document.getElementById("email")
+let password = document.getElementById("password")
+let pName = document.getElementById("patientName")
+let dname = document.getElementById("drName")
+let de = document.getElementById("date")
+let tm = document.getElementById("time")
+let signBtn = document.getElementById("signBtn")
+
+
+function bookAppointment() {
+    alert('Appointment Booked Successfully!');
+  }
+
+  function signUp() {
+alert("Sign Up Successful!");
+  }
+    function signOut() {
+alert("Signed Out Successfully!");
+  }
+
+  signBtn.addEventListener('click',async ()=>{
+const { data, error } = await client 
+  .from('E-commerce')
+  .insert({email: email.value, password: password.value})
+  .select()
+  if(error){
+    console.log("Error"+error.message);
+  }else{
+    console.log("Data",data);
+    
+  }
+});
+</script></body>
+</html>
